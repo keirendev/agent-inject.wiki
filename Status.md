@@ -199,3 +199,12 @@ _No items currently in progress._
 - [ ] Final README updates
 - [ ] Cost estimate validation
 - [ ] Security audit (gitleaks/trufflehog)
+
+### Phase 6: Full OWASP Top 10 LLM Coverage
+- [ ] LLM03 Supply Chain — third-party model/plugin dependency risks
+- [ ] LLM04 Data Poisoning — expand RAG poisoning, document training pipeline distinction
+- [ ] LLM05 Improper Output Handling — unsanitized agent output in downstream systems
+- [ ] LLM08 Vector and Embedding Weaknesses — explicit embedding manipulation scenarios
+- [ ] LLM09 Misinformation — hallucination/confabulation demonstration
+- [ ] LLM10 Unbounded Consumption — resource exhaustion and economic DoS
+- [ ] Documentation and wiki walkthroughs for all new scenarios
