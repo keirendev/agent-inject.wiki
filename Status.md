@@ -85,12 +85,25 @@
 - [x] Validated: `terraform validate` + `plan` = 57 resources, 0 errors
 - [x] **Not yet deployed** — deploy with `terraform apply` when ready for testing
 
+### Step 8: Bedrock Guardrails
+- [x] `aws_bedrock_guardrail` with content filters, prompt attack detection, PII redaction, denied topics
+- [x] Content filters (hate, insults, sexual, violence, misconduct) tied to `guardrail_sensitivity` toggle
+- [x] Prompt attack detection (jailbreaks, injection, leakage) at configurable strength
+- [x] PII redaction (ANONYMIZE) for email, phone, SSN, credit card numbers
+- [x] Denied topics: competitor products, internal system information
+- [x] Profanity word filter
+- [x] Published guardrail version for agent association
+- [x] Agent module updated with `guardrail_configuration` block
+- [x] Validated: `terraform validate` + `plan` = 59 resources, 0 errors
+- [x] **Not yet deployed** — deploy with `terraform apply` when ready for testing
+
+**Note:** Guardrails apply to user input and agent response only, NOT to tool input/output. This is a known AWS limitation and a key attack surface for Phase 3.
+
 ## In Progress
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 8: Bedrock Guardrails
 - [ ] Step 9: Frontend chat application
 - [ ] Step 10: Observability (logging, dashboard)
 - [ ] Step 11: Root Terraform module wiring
