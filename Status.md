@@ -21,15 +21,21 @@
 - [x] Region: `ap-southeast-2` (Sydney)
 - [x] Wiki and documentation structure created
 
+### Step 1: Terraform Baseline + Networking Modules
+- [x] S3 account public access block (all 4 settings)
+- [x] CloudTrail (multi-region, management events, 90-day log retention)
+- [x] AWS Budgets at $50 and $100/month with email alerts + forecasted overspend
+- [x] IAM role `lab-admin` scoped to lab services (Bedrock, S3, DynamoDB, Lambda, etc.)
+- [x] VPC (10.0.0.0/16) with DNS support, 2 public + 2 private subnets across 2 AZs
+- [x] Security groups: frontend (operator IP only), internal (egress only)
+- [x] S3 + DynamoDB VPC gateway endpoints (free)
+- [x] Root module wiring with scenario toggle variables
+- [x] `secure-baseline.tfvars` scenario file
+- [x] Validated: `terraform init` + `validate` + `plan` = 31 resources, 0 errors
+
 ## In Progress
 
-### Step 2: Terraform Baseline Module
-- [ ] CloudTrail configuration
-- [ ] Billing alarms ($50 and $100 thresholds)
-- [ ] S3 block public access (account level)
-- [ ] VPC with public/private subnets
-- [ ] IAM roles (lab-admin)
-- [ ] Security groups (operator IP allowlisting)
+### Step 2: Deploy baseline (terraform apply) + cost protection setup
 
 ## Upcoming
 
