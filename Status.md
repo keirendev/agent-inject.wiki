@@ -59,14 +59,26 @@
 - [x] All tools tested via `aws lambda invoke` - correct results
 - [x] Total deployed resources: 39
 
+### Step 6: OpenSearch Serverless + Bedrock Knowledge Base
+- [x] OpenSearch Serverless collection (VECTORSEARCH, standby disabled, 2 OCU)
+- [x] Encryption, network, and data access security policies
+- [x] Vector index (Titan Embed v2, 1024 dims, HNSW/FAISS)
+- [x] Bedrock Knowledge Base connected to OpenSearch collection
+- [x] 2 data sources in secure mode (product-docs/, support-policies/)
+- [x] `kb_include_internal_docs` toggle: vulnerable mode indexes entire bucket
+- [x] 8 docs indexed, retrieval tested successfully
+- [x] Internal docs correctly excluded in secure mode
+- [x] **Environment torn down** to stop OpenSearch billing (~$11.52/day)
+
+**Note:** All infrastructure is destroyed. Run `terraform apply` to redeploy when ready for testing.
+
 ## In Progress
 
-### Step 6: OpenSearch Serverless + Bedrock Knowledge Base
+### Step 7: Bedrock Agent with System Prompt
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 6: OpenSearch Serverless + Bedrock Knowledge Base
 - [ ] Step 7: Bedrock Agent with system prompt
 - [ ] Step 8: Bedrock Guardrails
 - [ ] Step 9: Frontend chat application
