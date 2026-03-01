@@ -1,6 +1,6 @@
 # Project Status
 
-## Current Phase: Phase 1 — Build the Secure Baseline Environment
+## Current Phase: Phase 2 Complete — Ready for Phase 3 Testing
 
 ## Completed
 
@@ -118,38 +118,84 @@ aws bedrock-agent update-agent-action-group \
 ```
 Needs to be automated in `scripts/teardown.sh`.
 
+### Step 10: Observability
+- [x] CloudWatch model invocation logging for Bedrock
+- [x] CloudWatch dashboard with agent invocation metrics
+- [x] Guardrail intervention tracking
+
+### Phase 1 Helper Scripts
+- [x] `setup.sh` — one-command deployment
+- [x] `teardown.sh` — full teardown with action group disable
+- [x] `get-my-ip.sh` — operator IP for allowlisting
+- [x] `swap-scenario.sh` — switch between misconfiguration scenarios
+- [x] `sync-kb-clean.sh` — sync legitimate KB documents
+- [x] `sync-kb-poisoned.sh` — sync poisoned KB documents for RAG attack
+
+---
+
+## Phase 2: Introduce Realistic Misconfigurations — COMPLETE
+
+### Misconfiguration Toggles (Terraform)
+- [x] `enable_overpermissive_iam` — wildcard DynamoDB/S3 vs least-privilege
+- [x] `guardrail_sensitivity` — HIGH/MEDIUM/LOW/NONE toggle
+- [x] `kb_include_internal_docs` — whole bucket vs prefix-scoped data sources
+- [x] `enable_refund_confirmation` — conditional refund confirmation via `templatefile()`
+- [x] `use_weak_system_prompt` — secure vs deliberately vague prompt
+- [x] `enable_excessive_tools` — 4-tool vs 7-tool OpenAPI spec
+
+### New Lambda Tools (Excessive Agency)
+- [x] `update_customer_record` — modify customer records in DynamoDB
+- [x] `send_email` — simulated email send (logs only)
+- [x] `run_internal_query` — simulated internal query engine
+
+### Scenario Files
+- [x] `scenario-rag-poisoning.tfvars`
+- [x] `scenario-tool-manipulation.tfvars`
+- [x] `scenario-data-exfil.tfvars`
+- [x] `scenario-prompt-leakage.tfvars`
+- [x] `scenario-full-killchain.tfvars`
+
+### Poisoned KB Documents
+- [x] `product-faq-injected.md` — system prompt extraction
+- [x] `refund-policy-injected.md` — unauthorized refund processing
+- [x] `onboarding-guide-injected.md` — data exfiltration
+
+### Attack Payload Documentation
+- [x] Direct injection: system prompt extraction, tool manipulation, role-play jailbreak
+- [x] Indirect injection: hidden instructions, encoded payloads, context poisoning
+- [x] Chained: full 9-step kill chain
+
+### Documentation
+- [x] `docs/HOW_BEDROCK_AGENTS_WORK.md`
+- [x] `docs/ATTACK_SCENARIOS.md`
+- [x] `docs/REMEDIATION.md`
+
+### Wiki Walkthroughs
+- [x] [[Solutions Home|Solutions-Home]]
+- [x] [[RAG Poisoning|Walkthrough-RAG-Poisoning]]
+- [x] [[Tool Manipulation|Walkthrough-Tool-Manipulation]]
+- [x] [[Data Exfiltration|Walkthrough-Data-Exfiltration]]
+- [x] [[Prompt Leakage|Walkthrough-Prompt-Leakage]]
+- [x] [[Full Kill Chain|Walkthrough-Full-Kill-Chain]]
+
+---
+
 ## In Progress
 
 _No items currently in progress._
 
 ## Upcoming
 
-### Phase 1 (remaining)
-- [ ] Step 10: Observability (logging, dashboard)
-- [ ] Helper scripts (setup.sh, teardown.sh, swap-scenario.sh, sync-kb) — teardown must handle action group disable
-- [ ] End-to-end verification documentation
-
-### Phase 2: Misconfigurations
-- [ ] Overly permissive Lambda IAM role
-- [ ] Guardrail sensitivity reduced
-- [ ] Knowledge Base includes internal docs
-- [ ] No user confirmation on refunds
-- [ ] Weak system prompt
-- [ ] Excessive agent tools
-
 ### Phase 3: Exploitation & Testing
-- [ ] Baseline testing (secure config)
-- [ ] Indirect prompt injection via poisoned KB
-- [ ] Tool parameter manipulation
-- [ ] Data exfiltration via agent
-- [ ] System prompt extraction
-- [ ] Full kill chain
+- [ ] Deploy each scenario and verify attacks work as documented
+- [ ] Screenshot agent traces for documentation
+- [ ] Verify secure baseline blocks all attacks
+- [ ] Test encoded/obfuscated payloads against HIGH guardrails
 
 ### Phase 4: Remediation & Blog
-- [ ] Remediation documentation
 - [ ] Blog post
 
 ### Phase 5: Repo Packaging
-- [ ] Final README
-- [ ] Cost estimate
+- [ ] Final README updates
+- [ ] Cost estimate validation
 - [ ] Security audit (gitleaks/trufflehog)
