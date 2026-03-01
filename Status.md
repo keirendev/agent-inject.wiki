@@ -68,12 +68,9 @@
 - [x] `kb_include_internal_docs` toggle: vulnerable mode indexes entire bucket
 - [x] 8 docs indexed, retrieval tested successfully
 - [x] Internal docs correctly excluded in secure mode
-- [x] **Environment torn down** to stop OpenSearch billing (~$11.52/day)
-
-**Note:** All infrastructure is destroyed. Run `terraform apply` to redeploy when ready for testing.
 
 ### Step 7: Bedrock Agent with System Prompt
-- [x] IAM role for agent (bedrock:InvokeModel, bedrock:Retrieve, scoped to Nova Lite + KB)
+- [x] IAM role for agent (bedrock:InvokeModel, bedrock:Retrieve, bedrock:ApplyGuardrail)
 - [x] Lambda permission for Bedrock to invoke agent tools
 - [x] Bedrock Agent `novacrest-lab-support-agent` (Nova Lite, 15min session TTL)
 - [x] Action Group connecting Lambda tools via OpenAPI spec (4 tools)
@@ -82,8 +79,6 @@
 - [x] Agent alias "PROD" for stable invocation endpoint
 - [x] System prompt variants: `system-prompt-secure.txt` (hardened) and `system-prompt-weak.txt` (deliberately vague)
 - [x] `use_weak_system_prompt` scenario toggle selects between prompts
-- [x] Validated: `terraform validate` + `plan` = 57 resources, 0 errors
-- [x] **Not yet deployed** — deploy with `terraform apply` when ready for testing
 
 ### Step 8: Bedrock Guardrails
 - [x] `aws_bedrock_guardrail` with content filters, prompt attack detection, PII redaction, denied topics
@@ -94,21 +89,29 @@
 - [x] Profanity word filter
 - [x] Published guardrail version for agent association
 - [x] Agent module updated with `guardrail_configuration` block
-- [x] Validated: `terraform validate` + `plan` = 59 resources, 0 errors
-- [x] **Not yet deployed** — deploy with `terraform apply` when ready for testing
 
 **Note:** Guardrails apply to user input and agent response only, NOT to tool input/output. This is a known AWS limitation and a key attack surface for Phase 3.
 
+### Step 9: Frontend Chat Application
+- [x] Streamlit chat UI on EC2 (t3.micro, Amazon Linux 2023)
+- [x] Chat interface with agent trace debug panel in sidebar
+- [x] Trace panel shows: reasoning, tool calls, KB lookups, guardrail activity, raw JSON
+- [x] IAM instance profile scoped to `bedrock:InvokeAgent` only
+- [x] Access restricted to operator IP via frontend security group (ports 80/443/8501)
+- [x] `user_data_replace_on_change = true` for automatic redeployment on code changes
+- [x] Validated and deployed: 63 total resources
+- [x] End-to-end tested: chat with agent working, traces visible in sidebar
+
 ## In Progress
+
+_No items currently in progress._
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 9: Frontend chat application
 - [ ] Step 10: Observability (logging, dashboard)
-- [ ] Step 11: Root Terraform module wiring
-- [ ] Step 12: Helper scripts
-- [ ] Step 13: End-to-end verification
+- [ ] Helper scripts (setup.sh, teardown.sh, swap-scenario.sh, sync-kb)
+- [ ] End-to-end verification documentation
 
 ### Phase 2: Misconfigurations
 - [ ] Overly permissive Lambda IAM role
