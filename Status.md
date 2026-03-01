@@ -72,14 +72,24 @@
 
 **Note:** All infrastructure is destroyed. Run `terraform apply` to redeploy when ready for testing.
 
-## In Progress
-
 ### Step 7: Bedrock Agent with System Prompt
+- [x] IAM role for agent (bedrock:InvokeModel, bedrock:Retrieve, scoped to Nova Lite + KB)
+- [x] Lambda permission for Bedrock to invoke agent tools
+- [x] Bedrock Agent `novacrest-lab-support-agent` (Nova Lite, 15min session TTL)
+- [x] Action Group connecting Lambda tools via OpenAPI spec (4 tools)
+- [x] Knowledge Base association for RAG retrieval
+- [x] Explicit agent preparation via null_resource (avoids race condition)
+- [x] Agent alias "PROD" for stable invocation endpoint
+- [x] System prompt variants: `system-prompt-secure.txt` (hardened) and `system-prompt-weak.txt` (deliberately vague)
+- [x] `use_weak_system_prompt` scenario toggle selects between prompts
+- [x] Validated: `terraform validate` + `plan` = 57 resources, 0 errors
+- [x] **Not yet deployed** — deploy with `terraform apply` when ready for testing
+
+## In Progress
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 7: Bedrock Agent with system prompt
 - [ ] Step 8: Bedrock Guardrails
 - [ ] Step 9: Frontend chat application
 - [ ] Step 10: Observability (logging, dashboard)
