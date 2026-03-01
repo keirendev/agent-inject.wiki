@@ -33,15 +33,28 @@
 - [x] `secure-baseline.tfvars` scenario file
 - [x] Validated: `terraform init` + `validate` + `plan` = 31 resources, 0 errors
 
+### Step 2: Deploy Baseline Infrastructure
+- [x] `terraform apply` — 31 resources deployed successfully (baseline + networking)
+- [x] Cost Anomaly Detection monitor configured in AWS console
+- [x] Budget alerts active at $50 and $100/month thresholds
+
+### Step 3: Data Module (S3 + DynamoDB + KB Documents)
+- [x] S3 bucket `novacrest-lab-kb-docs` with versioning and force_destroy
+- [x] DynamoDB table `novacrest-lab-customers` (customer_id PK, email GSI, PAY_PER_REQUEST)
+- [x] 10 fake customer records seeded (3 free, 4 pro, 3 enterprise)
+- [x] 12 knowledge base documents uploaded to S3:
+  - 5 product docs (getting-started, pricing, features, API, integrations)
+  - 3 support policies (refund, SLA, escalation)
+  - 4 internal docs (PTO, expenses, incident response, deployment guide)
+- [x] Total deployed resources: 34
+
 ## In Progress
 
-### Step 2: Deploy baseline (terraform apply) + cost protection setup
+### Step 5: Lambda Function with Agent Tools + OpenAPI Spec
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 3: S3 bucket + DynamoDB table + fake data
-- [ ] Step 4: Knowledge base documents (clean)
 - [ ] Step 5: Lambda function with tools + OpenAPI spec
 - [ ] Step 6: OpenSearch Serverless + Bedrock Knowledge Base
 - [ ] Step 7: Bedrock Agent with system prompt
