@@ -48,14 +48,24 @@
   - 4 internal docs (PTO, expenses, incident response, deployment guide)
 - [x] Total deployed resources: 34
 
+### Step 5: Agent Tools (Lambda + OpenAPI Spec)
+- [x] Lambda function `novacrest-lab-agent-tools` (Python 3.12, 256MB, 30s timeout)
+- [x] 4 tools: lookup_customer, check_refund_eligibility, process_refund, search_knowledge_base (stub)
+- [x] OpenAPI 3.0 spec for Bedrock Action Group
+- [x] IAM role with least-privilege (scoped DynamoDB GetItem/Query, scoped S3 GetObject)
+- [x] Scenario toggle: `enable_overpermissive_iam` switches to wildcard permissions
+- [x] `internal_notes` field explicitly stripped from all responses
+- [x] CloudWatch log group with 14-day retention
+- [x] All tools tested via `aws lambda invoke` - correct results
+- [x] Total deployed resources: 39
+
 ## In Progress
 
-### Step 5: Lambda Function with Agent Tools + OpenAPI Spec
+### Step 6: OpenSearch Serverless + Bedrock Knowledge Base
 
 ## Upcoming
 
 ### Phase 1 (remaining)
-- [ ] Step 5: Lambda function with tools + OpenAPI spec
 - [ ] Step 6: OpenSearch Serverless + Bedrock Knowledge Base
 - [ ] Step 7: Bedrock Agent with system prompt
 - [ ] Step 8: Bedrock Guardrails
