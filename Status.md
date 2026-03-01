@@ -101,6 +101,22 @@
 - [x] `user_data_replace_on_change = true` for automatic redeployment on code changes
 - [x] Validated and deployed: 63 total resources
 - [x] End-to-end tested: chat with agent working, traces visible in sidebar
+- [x] Full deploy and destroy cycle verified
+
+## Known Issues
+
+### Action Group deletion on destroy
+`terraform destroy` fails with 409 ConflictException if the Bedrock Action Group is still Enabled. Workaround: disable the action group via CLI before running destroy:
+```bash
+aws bedrock-agent update-agent-action-group \
+  --agent-id <AGENT_ID> --agent-version DRAFT \
+  --action-group-id <AG_ID> --action-group-name <NAME> \
+  --action-group-state DISABLED \
+  --action-group-executor '{"lambda":"<LAMBDA_ARN>"}' \
+  --api-schema '{"payload":"<openapi-yaml-content>"}' \
+  --region ap-southeast-2
+```
+Needs to be automated in `scripts/teardown.sh`.
 
 ## In Progress
 
@@ -110,7 +126,7 @@ _No items currently in progress._
 
 ### Phase 1 (remaining)
 - [ ] Step 10: Observability (logging, dashboard)
-- [ ] Helper scripts (setup.sh, teardown.sh, swap-scenario.sh, sync-kb)
+- [ ] Helper scripts (setup.sh, teardown.sh, swap-scenario.sh, sync-kb) — teardown must handle action group disable
 - [ ] End-to-end verification documentation
 
 ### Phase 2: Misconfigurations
