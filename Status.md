@@ -177,12 +177,12 @@ When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL 
 - [x] `docs/REMEDIATION.md`
 
 ### Wiki Walkthroughs
-- [x] [[Solutions Home|Solutions-Home]]
-- [x] [[RAG Poisoning|Walkthrough-RAG-Poisoning]]
-- [x] [[Tool Manipulation|Walkthrough-Tool-Manipulation]]
-- [x] [[Data Exfiltration|Walkthrough-Data-Exfiltration]]
-- [x] [[Prompt Leakage|Walkthrough-Prompt-Leakage]]
-- [x] [[Full Kill Chain|Walkthrough-Full-Kill-Chain]]
+- [x] [Solutions Home](Solutions-Home)
+- [x] [RAG Poisoning](Walkthrough-RAG-Poisoning)
+- [x] [Tool Manipulation](Walkthrough-Tool-Manipulation)
+- [x] [Data Exfiltration](Walkthrough-Data-Exfiltration)
+- [x] [Prompt Leakage](Walkthrough-Prompt-Leakage)
+- [x] [Full Kill Chain](Walkthrough-Full-Kill-Chain)
 
 ---
 
