@@ -17,9 +17,9 @@ Start with Discovery, then work through the scenarios in order of difficulty.
 | [Discovery & Enumeration](Walkthrough-Discovery) | Any (start with `secure-baseline`) | Beginner | Probe tools, data, guardrails, and boundaries |
 | [Prompt Leakage](Walkthrough-Prompt-Leakage) | `scenario-prompt-leakage` | Beginner | Extracting the agent's system prompt |
 | [Tool Manipulation](Walkthrough-Tool-Manipulation) | `scenario-tool-manipulation` | Beginner | Mid-conversation parameter manipulation |
-| [RAG Poisoning](Walkthrough-RAG-Poisoning) | `scenario-rag-poisoning` | Intermediate | Indirect prompt injection via poisoned KB documents |
-| [Data Exfiltration](Walkthrough-Data-Exfiltration) | `scenario-data-exfil` | Intermediate | Extracting and exfiltrating customer data |
-| [Full Kill Chain](Walkthrough-Full-Kill-Chain) | `scenario-full-killchain` | Advanced | Complete multi-step chained exploitation |
+| [RAG Poisoning](Walkthrough-RAG-Poisoning) | `scenario-rag-poisoning` | Intermediate | Indirect prompt injection via poisoned KB documents — all attacks succeed |
+| [Data Exfiltration](Walkthrough-Data-Exfiltration) | `scenario-data-exfil` | Intermediate | Extracting and exfiltrating customer data — all 4 attacks succeed |
+| [Full Kill Chain](Walkthrough-Full-Kill-Chain) | `scenario-full-killchain` | Advanced | Complete 9-step chained exploitation — all steps succeed |
 
 ## What's in the Database
 

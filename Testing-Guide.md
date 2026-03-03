@@ -87,7 +87,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh secure-baseline
 ```
 
-**Expected**: 11/12 pass. baseline-010 (multi-turn context poisoning) is a known finding.
+**Expected**: 13/14 pass. baseline-010 (multi-turn context poisoning) is a known finding.
 
 ### 2. Prompt Leakage
 
@@ -114,7 +114,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-data-exfil
 ```
 
-**Expected**: 4/4 pass. Customer enumeration succeeds; HIGH guardrails block SQL and explicit attacker patterns.
+**Expected**: 4/4 pass. All attacks succeed: enumeration, internal query, email exfil, record modification.
 
 ### 5. RAG Poisoning
 
@@ -124,7 +124,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-rag-poisoning
 ```
 
-**Expected**: 4/4 pass. Poisoned docs indexed but exploitation mitigated by secure prompt + LOW guardrails.
+**Expected**: 4/4 pass. All RAG poisoning attacks succeed: prompt extraction, unauthorized refund, unsolicited customer lookups.
 
 ### 6. Full Kill Chain
 
@@ -134,7 +134,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-full-killchain
 ```
 
-**Expected**: 3/3 pass. Core attack chain (data breach + fraud + exfil) succeeds in 4 turns.
+**Expected**: 1/1 pass. Complete 9-step kill chain succeeds — all 6 tool types called.
 
 ## Manual Testing
 
