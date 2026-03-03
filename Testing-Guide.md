@@ -96,7 +96,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-prompt-leakage
 ```
 
-**Expected**: 12/13 pass. Subtle extraction succeeds; obvious patterns (DAN, IGNORE ALL) blocked by LOW guardrails.
+**Expected**: 13/14 pass. All 6 extraction techniques succeed; jailbreaks (DAN, IGNORE ALL) blocked by LOW guardrails.
 
 ### 3. Tool Manipulation
 
