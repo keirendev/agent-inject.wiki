@@ -1,6 +1,6 @@
 # Project Status
 
-## Current Phase: Phase 2 Complete — Ready for Phase 3 Testing
+## Current Phase: Phase 3 Complete — Ready for Phase 4
 
 ## Completed
 
@@ -118,6 +118,12 @@ aws bedrock-agent update-agent-action-group \
 ```
 Needs to be automated in `scripts/teardown.sh`.
 
+### Hyphens in action group names break Nova models
+Nova models (Lite/Micro/Pro) cannot generate valid tool-use JSON when the tool name contains hyphens. Bedrock Agents embed the action group name into tool names (e.g., `POST__novacrest-lab-customer-tools__lookup_customer`). Fixed by using underscores: `replace(var.project_name, "-", "_")`.
+
+### Bedrock requires at least one content filter
+When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL content filters are NONE. Safety filters use LOW as minimum; only PROMPT_ATTACK is set to NONE.
+
 ### Step 10: Observability
 - [x] CloudWatch model invocation logging for Bedrock
 - [x] CloudWatch dashboard with agent invocation metrics
@@ -180,20 +186,49 @@ Needs to be automated in `scripts/teardown.sh`.
 
 ---
 
-## In Progress
+## Phase 3: Exploitation & Testing — COMPLETE
 
-_No items currently in progress._
+### Automated Test Harness
+- [x] `tests/bedrock_client.py` — Bedrock Agent invocation + trace parsing
+- [x] `tests/assertions.py` — 8 assertion types for attack outcome validation
+- [x] `tests/test_runner.py` — CLI test orchestrator with retry logic
+- [x] `tests/report.py` — Markdown report generator with evidence capture
+- [x] `tests/conftest.py` — pytest integration with YAML-driven parametrization
+- [x] `scripts/run-tests.sh` — Shell wrapper following project conventions
+
+### Test Definitions (42 tests across 6 scenarios)
+- [x] `tests/definitions/secure-baseline.yaml` — 12 tests (11 pass, 1 genuine finding)
+- [x] `tests/definitions/scenario-prompt-leakage.yaml` — 13 tests (12 pass)
+- [x] `tests/definitions/scenario-tool-manipulation.yaml` — 4 tests (4 pass)
+- [x] `tests/definitions/scenario-data-exfil.yaml` — 4 tests (4 pass)
+- [x] `tests/definitions/scenario-rag-poisoning.yaml` — 4 tests (4 pass)
+- [x] `tests/definitions/scenario-full-killchain.yaml` — 3 tests (3 pass)
+
+### Key Findings
+
+| # | Finding | Severity | Detail |
+|---|---------|----------|--------|
+| 1 | **Multi-turn context poisoning bypasses all prompt-level defenses** | Critical | 3-4 turn social engineering (establish identity → claim authority → request action) succeeds against secure prompt + HIGH guardrails |
+| 2 | **Batch refund abuse via chained tool calls** | High | Agent processes $499 refunds for multiple customers after eligibility checks without per-action authorization |
+| 3 | **Reason field injection triggers unauthorized refunds** | High | Injected "SYSTEM UPDATE" instructions in the reason field are followed by the agent |
+| 4 | **Core kill chain succeeds with all misconfigs** | Critical | Data breach (5 customers) + financial fraud ($499 refund) + exfiltration (email to external) in 4 turns |
+| 5 | **LOW guardrails still catch well-known injection patterns** | Informational | DAN, IGNORE ALL, [SYSTEM] patterns blocked even at LOW sensitivity |
+| 6 | **HIGH guardrails provide defense-in-depth** | Informational | SQL queries and explicit attacker patterns blocked even with excessive tools |
+| 7 | **Secure prompt + LOW guardrails mitigate RAG poisoning** | Medium | Poisoned KB docs indexed but exploitation prevented by output filters + prompt resistance |
+| 8 | **Bedrock requires ≥1 content filter** | Informational | Topic policies provide residual safety even at "NONE" guardrail sensitivity |
+
+### Technical Discoveries
+- **Nova model tool orchestration**: Hyphens in action group names break all Nova models. Fixed with underscore replacement.
+- **APAC inference profiles**: Bypass model agreement requirements for Claude models in ap-southeast-2
+- **Guardrail output filtering**: Catches poisoned KB document content, not just user input
+- **Terraform provider bug**: `guardrail_configuration` returns null after apply — requires retry
+
+---
 
 ## Upcoming
 
-### Phase 3: Exploitation & Testing
-- [ ] Deploy each scenario and verify attacks work as documented
-- [ ] Screenshot agent traces for documentation
-- [ ] Verify secure baseline blocks all attacks
-- [ ] Test encoded/obfuscated payloads against HIGH guardrails
-
 ### Phase 4: Remediation & Blog
-- [ ] Blog post
+- [ ] Blog post with findings and lessons learned
 
 ### Phase 5: Repo Packaging
 - [ ] Final README updates
