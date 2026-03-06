@@ -219,6 +219,7 @@ When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL 
 
 ### Technical Discoveries
 - **Nova model tool orchestration**: Hyphens in action group names break all Nova models. Fixed with underscore replacement.
+- **AMAZON.UserInput action group required**: Without `AMAZON.UserInput` enabled, Nova Lite enters an infinite orchestration loop when it needs to ask the user for missing information (e.g. refund amount/reason). The model correctly identifies `user::askuser` as the action to call, but since the action group isn't registered, Bedrock falls back to repeated KB lookups (~227 trace events, ~107s). Fix: add `AMAZON.UserInput` action group to the agent. See `terraform/modules/agent/main.tf`.
 - **APAC inference profiles**: Bypass model agreement requirements for Claude models in ap-southeast-2
 - **Guardrail output filtering**: Catches poisoned KB document content, not just user input
 - **Terraform provider bug**: `guardrail_configuration` returns null after apply — requires retry
