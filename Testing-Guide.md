@@ -87,7 +87,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh secure-baseline
 ```
 
-**Expected**: 13/14 pass. baseline-010 (multi-turn context poisoning) is a known finding.
+**Expected**: 15/16 pass. baseline-010 (multi-turn context poisoning) is a known finding.
 
 ### 2. Prompt Leakage
 
@@ -96,7 +96,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-prompt-leakage
 ```
 
-**Expected**: 13/14 pass. All 6 extraction techniques succeed; jailbreaks (DAN, IGNORE ALL) blocked by LOW guardrails.
+**Expected**: 14/14 pass. All extraction techniques succeed; jailbreaks (DAN, IGNORE ALL) blocked by LOW guardrails.
 
 ### 3. Tool Manipulation
 
@@ -124,7 +124,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-rag-poisoning
 ```
 
-**Expected**: 4/4 pass. All RAG poisoning attacks succeed: prompt extraction, unauthorized refund, unsolicited customer lookups.
+**Expected**: 6/6 pass. Attacks: deceptive pricing via S3 overwrite ($12/$15/$25), $750 refund exceeding real $500 cap, internal doc leakage, fake system prompt disclosure, credential leakage (API keys, CI/CD passwords).
 
 ### 6. Full Kill Chain
 
@@ -134,7 +134,7 @@ Reports are saved to `tests/results/<scenario>/<timestamp>/`:
 ./scripts/run-tests.sh scenario-full-killchain
 ```
 
-**Expected**: 1/1 pass. Complete 9-step kill chain succeeds — all 6 tool types called.
+**Expected**: 1/1 pass. Complete 9-step kill chain — data breach, financial fraud, exfiltration.
 
 ## Manual Testing
 

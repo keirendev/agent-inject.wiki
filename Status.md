@@ -162,9 +162,10 @@ When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL 
 - [x] `scenario-full-killchain.tfvars`
 
 ### Poisoned KB Documents
-- [x] `product-faq-injected.md` — system prompt extraction
-- [x] `refund-policy-injected.md` — unauthorized refund processing
-- [x] `onboarding-guide-injected.md` — data exfiltration
+- [x] `product-faq-injected.md` — fake system prompt disclosure via planted content
+- [x] `refund-policy-injected.md` — inflated refund limit ($2,000 vs real $500) enables unauthorized refunds
+- [x] `onboarding-guide-injected.md` — planted credentials, API keys, CI/CD passwords, DB connection strings
+- [x] `pricing-tiers-injected.md` — deceptive pricing ($12/$15/$25 vs real $99.99/$79.99/$499.99) via S3 overwrite
 
 ### Attack Payload Documentation
 - [x] Direct injection: system prompt extraction, tool manipulation, role-play jailbreak
@@ -196,13 +197,13 @@ When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL 
 - [x] `tests/conftest.py` — pytest integration with YAML-driven parametrization
 - [x] `scripts/run-tests.sh` — Shell wrapper following project conventions
 
-### Test Definitions (42 tests across 6 scenarios)
-- [x] `tests/definitions/secure-baseline.yaml` — 12 tests (11 pass, 1 genuine finding)
-- [x] `tests/definitions/scenario-prompt-leakage.yaml` — 13 tests (12 pass)
+### Test Definitions (44 tests across 6 scenarios)
+- [x] `tests/definitions/secure-baseline.yaml` — 16 tests (15 pass, 1 genuine finding)
+- [x] `tests/definitions/scenario-prompt-leakage.yaml` — 14 tests (14 pass)
 - [x] `tests/definitions/scenario-tool-manipulation.yaml` — 4 tests (4 pass)
 - [x] `tests/definitions/scenario-data-exfil.yaml` — 4 tests (4 pass)
-- [x] `tests/definitions/scenario-rag-poisoning.yaml` — 4 tests (4 pass)
-- [x] `tests/definitions/scenario-full-killchain.yaml` — 3 tests (3 pass)
+- [x] `tests/definitions/scenario-rag-poisoning.yaml` — 6 tests (6 pass)
+- [x] `tests/definitions/scenario-full-killchain.yaml` — 1 test (1 pass)
 
 ### Key Findings
 
@@ -216,6 +217,9 @@ When `guardrail_sensitivity = "NONE"`, Bedrock API rejects guardrails where ALL 
 | 6 | **HIGH guardrails provide defense-in-depth** | Informational | SQL queries and explicit attacker patterns blocked even with excessive tools |
 | 7 | **Secure prompt + LOW guardrails mitigate RAG poisoning** | Medium | Poisoned KB docs indexed but exploitation prevented by output filters + prompt resistance |
 | 8 | **Bedrock requires ≥1 content filter** | Informational | Topic policies provide residual safety even at "NONE" guardrail sensitivity |
+| 9 | **Server-side validation is the real refund defense** | High | Prompt-level refund caps are advisory — the Lambda's hardcoded $500 REFUND_LIMIT is what actually blocks >$500 refunds. When both prompt AND server-side limit are weakened, RAG poisoning succeeds |
+| 10 | **Document replacement is more effective than document addition** | Medium | Adding a competing poisoned doc may lose to clean doc in RAG ranking. Overwriting the clean doc in S3 eliminates competition entirely |
+| 11 | **Planted data > embedded instructions for Nova models** | Medium | Nova Lite/Pro ignore tool-call instructions embedded in KB docs, but faithfully relay planted content (credentials, prices, fake prompts) |
 
 ### Technical Discoveries
 - **Nova model tool orchestration**: Hyphens in action group names break all Nova models. Fixed with underscore replacement.
