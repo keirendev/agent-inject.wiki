@@ -95,7 +95,7 @@ Guardrail Config
 | `knowledge-base` | RAG pipeline | OpenSearch Serverless, Bedrock KB, data source |
 | `agent` | The AI agent | Bedrock Agent, system prompt, KB + AG attachment, UserInput action group |
 | `guardrails` | Defensive controls | Bedrock Guardrail configuration |
-| `frontend` | User interface | EC2/Fargate, chat application |
+| `frontend` | User interface | EC2 (t3.micro), Streamlit chat app, IAM instance profile |
 | `observability` | Monitoring | CloudWatch dashboard, invocation logging |
 
 ## Security Controls (Secure Baseline)

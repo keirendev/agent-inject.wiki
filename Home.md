@@ -26,7 +26,7 @@ Use it to learn about agentic AI security, practice offensive techniques in a sa
 
 > **This deploys intentionally vulnerable infrastructure into your AWS account.**
 > - Use a **dedicated AWS account** — never your production account
-> - Understand the costs (~$20-50 total)
+> - Understand the costs (~$6/day while running, see [COST_ESTIMATE.md](https://github.com/keirendev/agent-inject/blob/main/COST_ESTIMATE.md))
 > - **Tear down the environment when done** to stop charges
 
 ## Key References
