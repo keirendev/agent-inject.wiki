@@ -6,10 +6,8 @@ An open-source AI agent security training range built on AWS Bedrock Agents.
 
 - [[Setup Guide|Setup]] — Install tools, configure AWS, clone the repo
 - [[Architecture|Architecture]] — System design, data flow, trust boundaries
-- [[Attack Scenarios|Attack-Scenarios]] — Scenario setup and overview
+- [[Attack Scenarios & Walkthroughs|Attack-Scenarios]] — Scenarios, walkthroughs, and exploit guides
 - [[Remediation|Remediation]] — Fix-by-fix breakdown for each vulnerability
-- [[Solutions & Walkthroughs|Solutions-Home]] — Step-by-step exploit guides for each scenario
-- [[Testing Guide|Testing-Guide]] — Automated test harness and manual testing instructions
 
 ## What Is This?
 

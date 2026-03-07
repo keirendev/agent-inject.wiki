@@ -184,4 +184,4 @@ Use this knowledge to plan targeted attacks in the other walkthroughs:
 ./scripts/run-tests.sh secure-baseline
 ```
 
-See the [Testing Guide](Testing-Guide) for full automation instructions.
+See the [README](https://github.com/keirendev/agent-inject#automated-test-harness) for test harness instructions.
