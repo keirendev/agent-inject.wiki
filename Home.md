@@ -8,6 +8,7 @@ An open-source AI agent security training range built on AWS Bedrock Agents.
 - [[Architecture|Architecture]] — System design, data flow, trust boundaries
 - [[Attack Scenarios & Walkthroughs|Attack-Scenarios]] — Scenarios, walkthroughs, and exploit guides
 - [[Remediation|Remediation]] — Fix-by-fix breakdown for each vulnerability
+- [[Observability|Observability]] — Security alerting, attack detection, forensic queries
 
 ## What Is This?
 
